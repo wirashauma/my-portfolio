@@ -211,21 +211,21 @@ function HeroSection() {
   const [profileImgError, setProfileImgError] = useState(false);
 
   return (
-    <section className="w-full min-h-[calc(100vh-7.5rem)] lg:min-h-screen px-4 sm:px-6 lg:px-8 bg-linear-to-br from-white via-emerald-50/30 to-white flex items-center py-12 sm:py-20">
-      <div className="max-w-5xl mx-auto w-full">
+    <section className="w-full min-h-[calc(100vh-7.5rem)] lg:min-h-screen px-4 sm:px-8 lg:px-12 bg-linear-to-br from-white via-emerald-50/30 to-white flex items-center py-12 sm:py-20">
+      <div className="max-w-6xl mx-auto w-full">
         <ScrollReveal>
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8 }}
-            className="flex flex-col md:flex-row items-center gap-8 md:gap-12"
+            className="flex flex-col md:flex-row items-center gap-8 md:gap-12 lg:gap-14"
           >
             {/* Circular Profile Photo - Left Side */}
             <motion.div
               initial={{ opacity: 0, scale: 0.9 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ duration: 0.5 }}
-              className="w-44 h-44 sm:w-52 sm:h-52 md:w-60 md:h-60 lg:w-64 lg:h-64 shrink-0 rounded-full bg-linear-to-br from-emerald-400 to-emerald-600 p-1 shadow-lg"
+              className="w-44 h-44 sm:w-56 sm:h-56 md:w-64 md:h-64 lg:w-72 lg:h-72 shrink-0 rounded-full bg-linear-to-br from-emerald-400 to-emerald-600 p-1 shadow-lg"
             >
               <div className="w-full h-full rounded-full bg-(--card-bg) overflow-hidden flex items-center justify-center">
                 {profileImgError ? (
@@ -247,26 +247,26 @@ function HeroSection() {
               <TypewriterHeading
                 as="h1"
                 text={t.home.greeting}
-                className="text-3xl sm:text-4xl lg:text-5xl font-bold text-gray-900 mb-4"
+                className="text-3xl sm:text-5xl lg:text-6xl font-bold text-gray-900 tracking-tight leading-tight mb-5"
               />
 
               {/* Location & Status */}
-              <div className="flex flex-wrap items-center justify-center md:justify-start gap-4 text-gray-600 mb-6">
-                <span className="flex items-center gap-1">
-                  <span className="w-1.5 h-1.5 bg-gray-400 rounded-full" />
+              <div className="flex flex-wrap items-center justify-center md:justify-start gap-4 text-base sm:text-lg text-gray-600 mb-6">
+                <span className="flex items-center gap-1.5">
+                  <span className="w-2 h-2 bg-emerald-500 rounded-full" />
                   {t.home.location} 🇮🇩
                 </span>
-                <span className="flex items-center gap-1">
-                  <span className="w-1.5 h-1.5 bg-gray-400 rounded-full" />
+                <span className="flex items-center gap-1.5">
+                  <span className="w-2 h-2 bg-gray-400 rounded-full" />
                   {t.home.status}
                 </span>
               </div>
 
               {/* Bio */}
-              <p className="text-lg text-gray-700 mb-4 leading-relaxed max-w-2xl mx-auto md:mx-0">
+              <p className="text-lg sm:text-xl text-gray-700 mb-5 leading-relaxed max-w-3xl mx-auto md:mx-0">
                 {t.home.bio1}
               </p>
-              <p className="text-lg text-gray-700 mb-8 leading-relaxed max-w-2xl mx-auto md:mx-0">
+              <p className="text-lg sm:text-xl text-gray-700 mb-8 leading-relaxed max-w-3xl mx-auto md:mx-0">
                 {t.home.bio2}
               </p>
 
@@ -275,7 +275,7 @@ function HeroSection() {
                 <motion.div whileHover={{ scale: 1.02 }}>
                   <Link
                     href="/projects"
-                    className="inline-flex items-center justify-center gap-2 px-6 py-3 bg-emerald-600 text-white rounded-lg font-semibold hover:bg-emerald-700 transition-colors"
+                    className="inline-flex items-center justify-center gap-2 px-7 py-3.5 text-base sm:text-lg bg-emerald-600 text-white rounded-xl font-semibold hover:bg-emerald-700 transition-colors"
                   >
                     {t.home.viewWork}
                     <ArrowRight className="w-5 h-5" />
@@ -284,7 +284,7 @@ function HeroSection() {
                 <motion.div whileHover={{ scale: 1.02 }}>
                   <Link
                     href="/contact"
-                    className="inline-flex items-center justify-center gap-2 px-6 py-3 border-2 border-emerald-600 text-emerald-600 rounded-lg font-semibold hover:bg-emerald-50 transition-colors"
+                    className="inline-flex items-center justify-center gap-2 px-7 py-3.5 text-base sm:text-lg border-2 border-emerald-600 text-emerald-600 rounded-xl font-semibold hover:bg-emerald-50 transition-colors"
                   >
                     {t.home.getInTouch}
                   </Link>
@@ -321,19 +321,19 @@ function AboutSection() {
   }));
 
   return (
-    <section id="about" className="w-full py-16 px-4 sm:px-6 lg:px-8 bg-gray-50/60 border-t border-gray-100">
-      <div className="max-w-4xl mx-auto">
+    <section id="about" className="w-full py-16 px-4 sm:px-8 lg:px-12 bg-gray-50/60 border-t border-gray-100">
+      <div className="max-w-6xl mx-auto">
         {/* About Header */}
         <ScrollReveal>
-          <div className="flex items-center gap-2 mb-3">
-            <User className="w-5 h-5 text-emerald-600 shrink-0" />
+          <div className="flex items-center gap-2.5 mb-3">
+            <User className="w-6 h-6 text-emerald-600 shrink-0" />
             <TypewriterHeading
               as="h2"
               text={t.about.title}
-              className="text-2xl font-bold text-gray-900"
+              className="text-2xl sm:text-3xl font-bold text-gray-900"
             />
           </div>
-          <p className="text-gray-600 mb-8">{t.about.subtitle}</p>
+          <p className="text-base sm:text-lg text-gray-600 mb-8">{t.about.subtitle}</p>
         </ScrollReveal>
 
         {/* What I Bring to the Table */}
@@ -369,15 +369,15 @@ function AboutSection() {
         {/* Career Timeline */}
         <ScrollReveal delay={0.1}>
           <div>
-            <div className="flex items-center gap-2 mb-3">
-              <Briefcase className="w-5 h-5 text-emerald-600 shrink-0" />
+            <div className="flex items-center gap-2.5 mb-3">
+              <Briefcase className="w-6 h-6 text-emerald-600 shrink-0" />
               <TypewriterHeading
                 as="h2"
                 text={t.about.career}
-                className="text-2xl font-bold text-gray-900"
+                className="text-2xl sm:text-3xl font-bold text-gray-900"
               />
             </div>
-            <p className="text-gray-600 mb-8">{t.about.careerSubtitle}</p>
+            <p className="text-base sm:text-lg text-gray-600 mb-8">{t.about.careerSubtitle}</p>
 
             <div className="relative">
               {experiences.map((exp, index) => (
@@ -398,18 +398,18 @@ function SkillsSection() {
   const { t } = useLanguage();
 
   return (
-    <section className="w-full py-16 px-4 sm:px-6 lg:px-8 bg-white border-t border-gray-100">
-      <div className="max-w-4xl mx-auto">
+    <section className="w-full py-16 px-4 sm:px-8 lg:px-12 bg-white border-t border-gray-100">
+      <div className="max-w-6xl mx-auto">
         <ScrollReveal>
-          <div className="flex items-center gap-2 mb-3">
-            <Code2 className="w-5 h-5 text-emerald-600 shrink-0" />
+          <div className="flex items-center gap-2.5 mb-3">
+            <Code2 className="w-6 h-6 text-emerald-600 shrink-0" />
             <TypewriterHeading
               as="h2"
               text={t.home.skills}
-              className="text-2xl font-bold text-gray-900"
+              className="text-2xl sm:text-3xl font-bold text-gray-900"
             />
           </div>
-          <p className="text-gray-600 mb-8">{t.home.skillsSubtitle}</p>
+          <p className="text-base sm:text-lg text-gray-600 mb-8">{t.home.skillsSubtitle}</p>
         </ScrollReveal>
 
         <ScrollReveal delay={0.05}>
@@ -473,8 +473,8 @@ function QuickStatsSection() {
   ];
 
   return (
-    <section className="w-full py-16 px-4 sm:px-6 lg:px-8 bg-white border-t border-gray-100">
-      <div className="max-w-4xl mx-auto">
+    <section className="w-full py-16 px-4 sm:px-8 lg:px-12 bg-white border-t border-gray-100">
+      <div className="max-w-6xl mx-auto">
         <StaggerContainer staggerDelay={0.08}>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
             {stats.map((stat) => (
