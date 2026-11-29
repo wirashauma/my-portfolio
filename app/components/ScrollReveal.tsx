@@ -1,7 +1,7 @@
 'use client';
 
 import { motion, MotionProps, Variants } from 'framer-motion';
-import { ReactNode } from 'react';
+import { ReactNode, useMemo } from 'react';
 
 interface ScrollRevealProps extends Omit<MotionProps, 'children'> {
   children: ReactNode;
@@ -12,61 +12,51 @@ interface ScrollRevealProps extends Omit<MotionProps, 'children'> {
   className?: string;
 }
 
+const EASE_OUT_EXPO = [0.22, 1, 0.36, 1] as const;
+
 /**
  * ScrollReveal Component
- * Reusable animation wrapper that triggers fade-in and slide animations
- * when elements enter the viewport.
- *
- * Features:
- * - Smooth fade-in and directional slide animations
- * - Professional viewport-based triggering (fires once)
- * - Customizable delay, duration, and direction
- * - Fully typed with TypeScript
+ * Lightweight GPU-accelerated fade + slide animation when entering viewport.
  */
 export const ScrollReveal: React.FC<ScrollRevealProps> = ({
   children,
   delay = 0,
-  duration = 0.8,
+  duration = 0.35,
   direction = 'up',
-  distance = 30,
+  distance = 16,
   className = '',
   ...motionProps
 }) => {
-  // Define initial position based on direction
-  const getInitialPosition = (): Record<string, number> => {
-    switch (direction) {
-      case 'up':
-        return { y: distance, opacity: 0 };
-      case 'down':
-        return { y: -distance, opacity: 0 };
-      case 'left':
-        return { x: distance, opacity: 0 };
-      case 'right':
-        return { x: -distance, opacity: 0 };
-      default:
-        return { y: distance, opacity: 0 };
-    }
-  };
+  const variants = useMemo<Variants>(() => {
+    const hiddenOffset =
+      direction === 'up'
+        ? { y: distance }
+        : direction === 'down'
+          ? { y: -distance }
+          : direction === 'left'
+            ? { x: distance }
+            : { x: -distance };
 
-  const variants = {
-    hidden: getInitialPosition(),
-    visible: {
-      opacity: 1,
-      x: 0,
-      y: 0,
-      transition: {
-        duration,
-        delay,
-        ease: 'easeInOut' as const, // Professional easing curve
+    return {
+      hidden: { ...hiddenOffset, opacity: 0 },
+      visible: {
+        opacity: 1,
+        x: 0,
+        y: 0,
+        transition: {
+          duration,
+          delay,
+          ease: EASE_OUT_EXPO,
+        },
       },
-    },
-  };
+    };
+  }, [delay, direction, distance, duration]);
 
   return (
     <motion.div
       initial="hidden"
       whileInView="visible"
-      viewport={{ once: true, margin: '0px 0px -100px 0px' }}
+      viewport={{ once: true, amount: 'some' }}
       variants={variants}
       className={className}
       {...motionProps}
@@ -76,10 +66,6 @@ export const ScrollReveal: React.FC<ScrollRevealProps> = ({
   );
 };
 
-/**
- * Staggered Container Component
- * Automatically staggers children animations
- */
 interface StaggerContainerProps {
   children: ReactNode;
   staggerDelay?: number;
@@ -88,25 +74,27 @@ interface StaggerContainerProps {
 
 export const StaggerContainer: React.FC<StaggerContainerProps> = ({
   children,
-  staggerDelay = 0.1,
+  staggerDelay = 0.05,
   className = '',
 }) => {
-  const containerVariants: Variants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: {
-        staggerChildren: staggerDelay,
-        delayChildren: 0.1,
+  const containerVariants = useMemo<Variants>(
+    () => ({
+      hidden: { opacity: 0 },
+      visible: {
+        opacity: 1,
+        transition: {
+          staggerChildren: staggerDelay,
+        },
       },
-    },
-  };
+    }),
+    [staggerDelay]
+  );
 
   return (
     <motion.div
       initial="hidden"
       whileInView="visible"
-      viewport={{ once: true, margin: '0px 0px -100px 0px' }}
+      viewport={{ once: true, amount: 'some' }}
       variants={containerVariants}
       className={className}
     >
@@ -115,31 +103,27 @@ export const StaggerContainer: React.FC<StaggerContainerProps> = ({
   );
 };
 
-/**
- * Staggered Item Component
- * Child of StaggerContainer for individual item animations
- */
 interface StaggerItemProps {
   children: ReactNode;
   className?: string;
 }
 
+const itemVariants: Variants = {
+  hidden: { opacity: 0, y: 12 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: {
+      duration: 0.3,
+      ease: EASE_OUT_EXPO,
+    },
+  },
+};
+
 export const StaggerItem: React.FC<StaggerItemProps> = ({
   children,
   className = '',
 }) => {
-  const itemVariants: Variants = {
-    hidden: { opacity: 0, y: 20 },
-    visible: {
-      opacity: 1,
-      y: 0,
-      transition: {
-        duration: 0.6,
-        ease: 'easeInOut' as const,
-      },
-    },
-  };
-
   return (
     <motion.div variants={itemVariants} className={className}>
       {children}
