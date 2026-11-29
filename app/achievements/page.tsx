@@ -1,9 +1,9 @@
 'use client';
 
-import { motion } from 'framer-motion';
 import { Award, Calendar, Building2, Search, Filter } from 'lucide-react';
 import { useState, useMemo } from 'react';
-import { ScrollReveal, StaggerContainer, StaggerItem } from '../components/ScrollReveal';
+import { ScrollReveal } from '../components/ScrollReveal';
+import { TypewriterHeading } from '../components/ui/TypewriterHeading';
 import { useLanguage } from '../contexts/LanguageContext';
 
 interface Certificate {
@@ -39,10 +39,7 @@ function CertificateCard({ cert }: { cert: Certificate }) {
   const { t } = useLanguage();
   
   return (
-    <motion.div
-      whileHover={{ y: -4, scale: 1.02 }}
-      className="bg-white rounded-xl border border-gray-200 overflow-hidden shadow-sm hover:shadow-lg transition-all"
-    >
+    <div className="bg-white rounded-xl border border-gray-200 overflow-hidden shadow-sm hover:shadow-lg hover:-translate-y-1 transition-[transform,box-shadow] duration-200">
       {/* Image Placeholder */}
       <div className="h-40 bg-linear-to-br from-emerald-50 to-emerald-100 flex items-center justify-center">
         <Award className="w-16 h-16 text-emerald-300" />
@@ -80,7 +77,7 @@ function CertificateCard({ cert }: { cert: Certificate }) {
           <span>{t.achievements.issuedOn} {cert.date}</span>
         </div>
       </div>
-    </motion.div>
+    </div>
   );
 }
 
@@ -126,7 +123,11 @@ export default function AchievementsPage() {
         {/* Header */}
         <ScrollReveal>
           <div className="mb-8">
-            <h1 className="text-4xl font-bold text-gray-900 mb-2">{t.achievements.title}</h1>
+            <TypewriterHeading
+              as="h1"
+              text={t.achievements.title}
+              className="text-3xl sm:text-4xl font-bold text-gray-900 mb-2"
+            />
             <p className="text-gray-600">
               {t.achievements.subtitle}
             </p>
@@ -162,7 +163,7 @@ export default function AchievementsPage() {
                 <select
                   value={typeFilter}
                   onChange={(e) => setTypeFilter(e.target.value)}
-                  className="px-3 py-2 rounded-lg border border-gray-200 bg-white text-gray-900 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                  className="flex-1 min-w-[140px] sm:flex-initial px-3 py-2 rounded-lg border border-gray-200 bg-white text-gray-900 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500"
                 >
                   <option value="all">{t.achievements.filterByType}</option>
                   <option value="Course">{language === 'id' ? 'Kursus' : 'Course'}</option>
@@ -176,7 +177,7 @@ export default function AchievementsPage() {
                 <select
                   value={categoryFilter}
                   onChange={(e) => setCategoryFilter(e.target.value)}
-                  className="px-3 py-2 rounded-lg border border-gray-200 bg-white text-gray-900 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                  className="flex-1 min-w-[140px] sm:flex-initial px-3 py-2 rounded-lg border border-gray-200 bg-white text-gray-900 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500"
                 >
                   <option value="all">{t.achievements.filterByCategory}</option>
                   <option value="Mobile">{language === 'id' ? 'Seluler' : 'Mobile'}</option>
@@ -227,15 +228,11 @@ export default function AchievementsPage() {
 
         {/* Certificates Grid */}
         {filteredAchievements.length > 0 && (
-          <StaggerContainer staggerDelay={0.05}>
-            <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-              {filteredAchievements.map((cert) => (
-                <StaggerItem key={cert.id}>
-                  <CertificateCard cert={cert} />
-                </StaggerItem>
-              ))}
-            </div>
-          </StaggerContainer>
+          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            {filteredAchievements.map((cert) => (
+              <CertificateCard key={cert.id} cert={cert} />
+            ))}
+          </div>
         )}
       </div>
     </div>
