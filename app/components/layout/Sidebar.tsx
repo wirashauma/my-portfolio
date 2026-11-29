@@ -128,7 +128,10 @@ function SidebarContent({ pathname, onNavClick }: SidebarContentProps) {
       {/* Navigation Items */}
       <nav className="flex-1 p-4 space-y-1 overflow-y-auto">
         {navItems.map((item, index) => {
-          const isActive = pathname === item.href;
+          const isActive =
+            item.href === '/'
+              ? pathname === item.href
+              : pathname === item.href || pathname.startsWith(`${item.href}/`);
           return (
             <motion.div
               key={item.key}

@@ -11,9 +11,27 @@ import {
   Shield,
   Users,
   Check,
+  ArrowLeft,
 } from 'lucide-react';
 import { ScrollReveal, StaggerItem } from '../../components/ScrollReveal';
 import Image from 'next/image';
+import Link from 'next/link';
+
+function BackToProjects() {
+  return (
+    <div className="w-full px-4 sm:px-6 lg:px-8 pt-6">
+      <div className="max-w-6xl mx-auto">
+        <Link
+          href="/projects"
+          className="inline-flex items-center gap-2 text-sm font-medium text-emerald-700 hover:text-emerald-800"
+        >
+          <ArrowLeft className="w-4 h-4" />
+          <span>Kembali ke daftar project</span>
+        </Link>
+      </div>
+    </div>
+  );
+}
 
 /**
  * Hero Section
@@ -556,6 +574,7 @@ function CTASection() {
 export default function IceBotProjectPage() {
   return (
     <main className="w-full overflow-x-hidden scroll-smooth bg-white">
+      <BackToProjects />
       <HeroSection />
       <TechStackSection />
       <RoutingSection />
