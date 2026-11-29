@@ -4,6 +4,7 @@ import { motion } from 'framer-motion';
 import { Check, Package, Shield, Zap, MapPin, CreditCard, ArrowLeft } from 'lucide-react';
 import Link from 'next/link';
 import { ScrollReveal, StaggerItem } from '../../components/ScrollReveal';
+import { TypewriterHeading } from '../../components/ui/TypewriterHeading';
 
 function BackToProjects() {
   return (
@@ -33,9 +34,11 @@ function HeroSection() {
             <span className="inline-block px-4 py-2 bg-emerald-100 text-emerald-700 rounded-full text-sm font-semibold mb-4">
               Mobile App Case Study
             </span>
-            <h1 className="text-5xl md:text-6xl font-bold text-gray-900 mb-4">
-              Barasiah
-            </h1>
+            <TypewriterHeading
+              as="h1"
+              text="Barasiah"
+              className="text-3xl sm:text-5xl md:text-6xl font-bold text-gray-900 mb-4"
+            />
             <p className="text-2xl text-gray-700 mb-6">
               On-Demand Cleaning Service Marketplace
             </p>
@@ -140,9 +143,11 @@ function TechStackSection() {
     <section className="w-full py-20 px-4 sm:px-6 lg:px-8 bg-white">
       <div className="max-w-6xl mx-auto">
         <ScrollReveal>
-          <h2 className="text-4xl font-bold text-gray-900 mb-4 text-center">
-            Tech Stack
-          </h2>
+          <TypewriterHeading
+            as="h2"
+            text="Tech Stack"
+            className="text-2xl sm:text-4xl font-bold text-gray-900 mb-4 text-center"
+          />
           <p className="text-center text-gray-600 mb-12 max-w-2xl mx-auto">
             Modern technologies and libraries for robust mobile development
           </p>
@@ -155,7 +160,7 @@ function TechStackSection() {
               <StaggerItem key={index}>
                 <motion.div
                   whileHover={{ y: -4 }}
-                  className="bg-linear-to-br from-emerald-50 to-white rounded-xl p-6 border border-emerald-200 shadow-md hover:shadow-lg transition-all"
+                  className="bg-linear-to-br from-emerald-50 to-white rounded-xl p-6 border border-emerald-200 shadow-md hover:shadow-lg transition-shadow duration-200"
                 >
                   <div className="flex items-center gap-3 mb-4">
                     <Icon className="w-6 h-6 text-emerald-600" />
@@ -220,9 +225,11 @@ function FeaturesSection() {
     <section className="w-full py-20 px-4 sm:px-6 lg:px-8 bg-gray-50">
       <div className="max-w-6xl mx-auto">
         <ScrollReveal>
-          <h2 className="text-4xl font-bold text-gray-900 mb-4 text-center">
-            Features by Role
-          </h2>
+          <TypewriterHeading
+            as="h2"
+            text="Features by Role"
+            className="text-2xl sm:text-4xl font-bold text-gray-900 mb-4 text-center"
+          />
           <p className="text-center text-gray-600 mb-12 max-w-2xl mx-auto">
             Distinct features tailored for different user types
           </p>
@@ -233,7 +240,7 @@ function FeaturesSection() {
             <ScrollReveal key={index}>
               <motion.div
                 whileHover={{ y: -4 }}
-                className="bg-white rounded-xl overflow-hidden shadow-md hover:shadow-lg transition-all border border-gray-200"
+                className="bg-white rounded-xl overflow-hidden shadow-md hover:shadow-lg transition-shadow duration-200 border border-gray-200"
               >
                 {/* Header */}
                 <div className="bg-linear-to-r from-emerald-500 to-emerald-600 px-6 py-6 text-white">
@@ -311,9 +318,11 @@ function KeyFeaturesSection() {
     <section className="w-full py-20 px-4 sm:px-6 lg:px-8 bg-white">
       <div className="max-w-6xl mx-auto">
         <ScrollReveal>
-          <h2 className="text-4xl font-bold text-gray-900 mb-4 text-center">
-            Key Features Detailed
-          </h2>
+          <TypewriterHeading
+            as="h2"
+            text="Key Features Detailed"
+            className="text-2xl sm:text-4xl font-bold text-gray-900 mb-4 text-center"
+          />
           <p className="text-center text-gray-600 mb-12 max-w-2xl mx-auto">
             Deep-dive into core functionality
           </p>
@@ -326,7 +335,7 @@ function KeyFeaturesSection() {
               <StaggerItem key={index}>
                 <motion.div
                   whileHover={{ y: -4 }}
-                  className="bg-white rounded-xl p-6 border border-gray-200 shadow-md hover:shadow-lg transition-all"
+                  className="bg-white rounded-xl p-6 border border-gray-200 shadow-md hover:shadow-lg transition-shadow duration-200"
                 >
                   <Icon className="w-8 h-8 text-emerald-600 mb-4" />
                   <h3 className="text-lg font-bold text-gray-900 mb-3">{feature.title}</h3>
@@ -382,9 +391,11 @@ function ProjectStructureSection() {
     <section className="w-full py-20 px-4 sm:px-6 lg:px-8 bg-gray-50">
       <div className="max-w-6xl mx-auto">
         <ScrollReveal>
-          <h2 className="text-4xl font-bold text-gray-900 mb-4 text-center">
-            Project Architecture
-          </h2>
+          <TypewriterHeading
+            as="h2"
+            text="Project Architecture"
+            className="text-2xl sm:text-4xl font-bold text-gray-900 mb-4 text-center"
+          />
           <p className="text-center text-gray-600 mb-12 max-w-2xl mx-auto">
             Well-organized codebase following clean architecture patterns
           </p>
@@ -454,9 +465,11 @@ function ChallengesSolutionsSection() {
     <section className="w-full py-20 px-4 sm:px-6 lg:px-8 bg-gray-50">
       <div className="max-w-6xl mx-auto">
         <ScrollReveal>
-          <h2 className="text-4xl font-bold text-gray-900 mb-4 text-center">
-            Challenges & Solutions
-          </h2>
+          <TypewriterHeading
+            as="h2"
+            text="Challenges & Solutions"
+            className="text-2xl sm:text-4xl font-bold text-gray-900 mb-4 text-center"
+          />
           <p className="text-center text-gray-600 mb-12 max-w-2xl mx-auto">
             Technical challenges tackled during development
           </p>
@@ -469,7 +482,7 @@ function ChallengesSolutionsSection() {
               <StaggerItem key={index}>
                 <motion.div
                   whileHover={{ x: 4 }}
-                  className="bg-white rounded-xl p-6 border border-gray-200 shadow-md hover:shadow-lg transition-all"
+                  className="bg-white rounded-xl p-6 border border-gray-200 shadow-md hover:shadow-lg transition-shadow duration-200"
                 >
                   <div className="flex gap-4">
                     <Icon className="w-8 h-8 text-emerald-600 shrink-0" />
@@ -498,9 +511,11 @@ function CTASection() {
     <section className="w-full py-20 px-4 sm:px-6 lg:px-8 bg-linear-to-r from-emerald-600 to-emerald-700">
       <div className="max-w-4xl mx-auto text-center">
         <ScrollReveal>
-          <h2 className="text-4xl font-bold text-white mb-4">
-            Interested in this project?
-          </h2>
+          <TypewriterHeading
+            as="h2"
+            text="Interested in this project?"
+            className="text-2xl sm:text-4xl font-bold text-white mb-4"
+          />
           <p className="text-xl text-emerald-100 mb-8">
             Let&apos;s discuss how I can help with your mobile development needs
           </p>
@@ -532,7 +547,7 @@ function CTASection() {
  */
 export default function BarasiaProjectPage() {
   return (
-    <main className="w-full overflow-x-hidden scroll-smooth bg-white">
+    <main className="w-full overflow-x-clip bg-white">
       <BackToProjects />
       <HeroSection />
       <TechStackSection />

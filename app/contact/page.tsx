@@ -12,6 +12,7 @@ import {
   MessageSquare,
 } from 'lucide-react';
 import { ScrollReveal, StaggerContainer, StaggerItem } from '../components/ScrollReveal';
+import { TypewriterHeading } from '../components/ui/TypewriterHeading';
 import { useLanguage } from '../contexts/LanguageContext';
 
 // TikTok Icon Component (not available in lucide-react)
@@ -89,30 +90,26 @@ function SocialCard({ card }: { card: SocialCardData }) {
   const { t } = useLanguage();
   
   return (
-    <motion.a
+    <a
       href={card.href}
       target="_blank"
       rel="noopener noreferrer"
-      whileHover={{ y: -4, scale: 1.02 }}
-      className={`block rounded-xl overflow-hidden shadow-md hover:shadow-xl transition-all bg-linear-to-br ${card.gradient}`}
+      className={`group block rounded-xl overflow-hidden shadow-md hover:shadow-xl hover:-translate-y-1 transition-[transform,box-shadow] duration-200 bg-linear-to-br ${card.gradient}`}
     >
       <div className="p-6 text-white">
         <div className="flex items-start justify-between">
           <div className="flex-1">
             <h3 className="text-xl font-bold mb-1">{t.contact[card.titleKey]}</h3>
             <p className="text-white/80 text-sm mb-4">{t.contact[card.subtitleKey]}</p>
-            <motion.span
-              whileHover={{ x: 4 }}
-              className="inline-flex items-center gap-2 px-4 py-2 bg-white/20 hover:bg-white/30 rounded-lg text-sm font-medium transition-colors"
-            >
+            <span className="inline-flex items-center gap-2 px-4 py-2 bg-white/20 hover:bg-white/30 rounded-lg text-sm font-medium transition-colors group-hover:translate-x-1">
               {t.contact.goTo} {card.platform}
               <ExternalLink className="w-4 h-4" />
-            </motion.span>
+            </span>
           </div>
           <div className="opacity-80">{card.icon}</div>
         </div>
       </div>
-    </motion.a>
+    </a>
   );
 }
 
@@ -252,7 +249,11 @@ export default function ContactPage() {
         {/* Header */}
         <ScrollReveal>
           <div className="mb-8">
-            <h1 className="text-4xl font-bold text-gray-900 mb-2">{t.contact.title}</h1>
+            <TypewriterHeading
+              as="h1"
+              text={t.contact.title}
+              className="text-3xl sm:text-4xl font-bold text-gray-900 mb-2"
+            />
             <p className="text-gray-600">{t.contact.subtitle}</p>
           </div>
         </ScrollReveal>
@@ -262,7 +263,11 @@ export default function ContactPage() {
 
         {/* Social Media Section */}
         <ScrollReveal delay={0.1}>
-          <h2 className="text-lg font-semibold text-gray-900 mb-6">{t.contact.findMe}</h2>
+          <TypewriterHeading
+            as="h2"
+            text={t.contact.findMe}
+            className="text-lg font-semibold text-gray-900 mb-6"
+          />
         </ScrollReveal>
 
         {/* Email Card (Full Width) */}
@@ -290,8 +295,12 @@ export default function ContactPage() {
         <ScrollReveal delay={0.2}>
           <div className="max-w-2xl mx-auto">
             <div className="flex items-center gap-2 mb-6">
-              <MessageSquare className="w-5 h-5 text-gray-700" />
-              <h2 className="text-lg font-semibold text-gray-900">{t.contact.sendMessage}</h2>
+              <MessageSquare className="w-5 h-5 text-gray-700 shrink-0" />
+              <TypewriterHeading
+                as="h2"
+                text={t.contact.sendMessage}
+                className="text-lg font-semibold text-gray-900"
+              />
             </div>
             <ContactForm />
           </div>

@@ -21,11 +21,6 @@ export function ContributionCalendar({ weeks, userName }: ContributionCalendarPr
     return 'bg-green-600 dark:bg-green-500';
   };
 
-  // Get max contribution count for scale
-  const maxContribution = Math.max(
-    ...weeks.flatMap(w => w.contributionDays.map(d => d.contributionCount))
-  );
-
   const getContributionTooltip = (date: string, count: number): string => {
     const dateObj = new Date(date);
     const dayName = dateObj.toLocaleDateString('en-US', { weekday: 'long' });

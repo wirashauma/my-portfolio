@@ -13,6 +13,7 @@ import {
 } from 'lucide-react';
 import Link from 'next/link';
 import { ScrollReveal, StaggerItem } from '../../components/ScrollReveal';
+import { TypewriterHeading } from '../../components/ui/TypewriterHeading';
 
 function BackToProjects() {
   return (
@@ -42,9 +43,11 @@ function HeroSection() {
             <span className="inline-block px-4 py-2 bg-emerald-100 text-emerald-700 rounded-full text-sm font-semibold mb-4">
               Mobile App Case Study
             </span>
-            <h1 className="text-5xl md:text-6xl font-bold text-gray-900 mb-4">
-              ChatApp
-            </h1>
+            <TypewriterHeading
+              as="h1"
+              text="ChatApp"
+              className="text-3xl sm:text-5xl md:text-6xl font-bold text-gray-900 mb-4"
+            />
             <p className="text-2xl text-gray-700 mb-6">
               Real-time Chat with Flutter &amp; Firebase
             </p>
@@ -142,9 +145,11 @@ function ScreensSection() {
     <section className="w-full py-20 px-4 sm:px-6 lg:px-8 bg-white">
       <div className="max-w-6xl mx-auto">
         <ScrollReveal>
-          <h2 className="text-4xl font-bold text-gray-900 mb-4 text-center">
-            Screens &amp; Navigasi Utama
-          </h2>
+          <TypewriterHeading
+            as="h2"
+            text="Screens & Navigasi Utama"
+            className="text-2xl sm:text-4xl font-bold text-gray-900 mb-4 text-center"
+          />
           <p className="text-center text-gray-600 mb-12 max-w-3xl mx-auto">
             Setiap screen dirancang untuk membentuk alur yang jelas: mulai dari cek status login,
             setup profil, hingga percakapan 1-1 yang nyaman dipakai sehari‑hari.
@@ -158,7 +163,7 @@ function ScreensSection() {
               <ScrollReveal key={index}>
                 <motion.div
                   whileHover={{ y: -4 }}
-                  className="bg-linear-to-br from-emerald-50 to-white rounded-xl overflow-hidden shadow-md hover:shadow-lg transition-all border border-emerald-200"
+                  className="bg-linear-to-br from-emerald-50 to-white rounded-xl overflow-hidden shadow-md hover:shadow-lg transition-shadow duration-200 border border-emerald-200"
                 >
                   <div className="bg-linear-to-r from-emerald-500 to-emerald-600 px-6 py-5 text-white">
                     <div className="flex items-center gap-3">
@@ -239,9 +244,11 @@ function ChatFlowSection() {
     <section className="w-full py-20 px-4 sm:px-6 lg:px-8 bg-gray-50">
       <div className="max-w-6xl mx-auto">
         <ScrollReveal>
-          <h2 className="text-4xl font-bold text-gray-900 mb-4 text-center">
-            Alur Chat &amp; Fitur Utama
-          </h2>
+          <TypewriterHeading
+            as="h2"
+            text="Alur Chat & Fitur Utama"
+            className="text-2xl sm:text-4xl font-bold text-gray-900 mb-4 text-center"
+          />
           <p className="text-center text-gray-600 mb-12 max-w-3xl mx-auto">
             Fokus utama ChatApp adalah pengalaman chat 1-1 yang sederhana, predictable,
             dan mudah di-maintain untuk eksperimen pribadi dengan Flutter + Firebase.
@@ -255,7 +262,7 @@ function ChatFlowSection() {
               <StaggerItem key={index}>
                 <motion.div
                   whileHover={{ y: -4 }}
-                  className="bg-white rounded-xl p-6 border border-gray-200 shadow-md hover:shadow-lg transition-all"
+                  className="bg-white rounded-xl p-6 border border-gray-200 shadow-md hover:shadow-lg transition-shadow duration-200"
                 >
                   <div className="flex items-center gap-3 mb-4">
                     <Icon className="w-6 h-6 text-emerald-600" />
@@ -346,7 +353,11 @@ function TechStackSection() {
     <section className="w-full py-20 px-4 sm:px-6 lg:px-8 bg-white">
       <div className="max-w-6xl mx-auto">
         <ScrollReveal>
-          <h2 className="text-4xl font-bold text-gray-900 mb-4 text-center">Tech Stack</h2>
+          <TypewriterHeading
+            as="h2"
+            text="Tech Stack"
+            className="text-2xl sm:text-4xl font-bold text-gray-900 mb-4 text-center"
+          />
           <p className="text-center text-gray-600 mb-12 max-w-2xl mx-auto">
             Stack Flutter + Firebase yang ringan namun cukup lengkap untuk membangun
             aplikasi chat real-time dengan alur auth modern.
@@ -360,7 +371,7 @@ function TechStackSection() {
               <StaggerItem key={index}>
                 <motion.div
                   whileHover={{ y: -4 }}
-                  className="bg-linear-to-br from-emerald-50 to-white rounded-xl p-6 border border-emerald-200 shadow-md hover:shadow-lg transition-all"
+                  className="bg-linear-to-br from-emerald-50 to-white rounded-xl p-6 border border-emerald-200 shadow-md hover:shadow-lg transition-shadow duration-200"
                 >
                   <div className="flex items-center gap-3 mb-4">
                     <Icon className="w-6 h-6 text-emerald-600" />
@@ -425,9 +436,11 @@ function ArchitectureSection() {
     <section className="w-full py-20 px-4 sm:px-6 lg:px-8 bg-gray-50">
       <div className="max-w-6xl mx-auto">
         <ScrollReveal>
-          <h2 className="text-4xl font-bold text-gray-900 mb-4 text-center">
-            Arsitektur &amp; Struktur Folder
-          </h2>
+          <TypewriterHeading
+            as="h2"
+            text="Arsitektur & Struktur Folder"
+            className="text-2xl sm:text-4xl font-bold text-gray-900 mb-4 text-center"
+          />
           <p className="text-center text-gray-600 mb-12 max-w-3xl mx-auto">
             Struktur project dibuat sederhana namun terpisah per domain (auth, chat, profile)
             sehingga mudah dikembangkan menjadi aplikasi chat yang lebih kompleks ke depannya.
@@ -507,9 +520,11 @@ function ChallengesSection() {
     <section className="w-full py-20 px-4 sm:px-6 lg:px-8 bg-white">
       <div className="max-w-6xl mx-auto">
         <ScrollReveal>
-          <h2 className="text-4xl font-bold text-gray-900 mb-4 text-center">
-            Tantangan Teknis &amp; Solusi
-          </h2>
+          <TypewriterHeading
+            as="h2"
+            text="Tantangan Teknis & Solusi"
+            className="text-2xl sm:text-4xl font-bold text-gray-900 mb-4 text-center"
+          />
           <p className="text-center text-gray-600 mb-12 max-w-3xl mx-auto">
             Keputusan teknis utama yang saya ambil saat membangun ChatApp sebagai
             latihan membangun sistem chat end‑to‑end.
@@ -523,7 +538,7 @@ function ChallengesSection() {
               <StaggerItem key={index}>
                 <motion.div
                   whileHover={{ x: 4 }}
-                  className="bg-gray-50 rounded-xl p-6 border border-gray-200 shadow-md hover:shadow-lg transition-all"
+                  className="bg-gray-50 rounded-xl p-6 border border-gray-200 shadow-md hover:shadow-lg transition-shadow duration-200"
                 >
                   <div className="flex gap-4">
                     <Icon className="w-8 h-8 text-emerald-600 shrink-0" />
@@ -555,9 +570,11 @@ function CTASection() {
     <section className="w-full py-20 px-4 sm:px-6 lg:px-8 bg-linear-to-r from-emerald-600 to-emerald-700">
       <div className="max-w-4xl mx-auto text-center">
         <ScrollReveal>
-          <h2 className="text-4xl font-bold text-white mb-4">
-            Tertarik dengan ChatApp?
-          </h2>
+          <TypewriterHeading
+            as="h2"
+            text="Tertarik dengan ChatApp?"
+            className="text-2xl sm:text-4xl font-bold text-white mb-4"
+          />
           <p className="text-xl text-emerald-100 mb-8">
             ChatApp adalah project personal yang saya gunakan untuk mengasah skill Flutter &amp;
             Firebase dalam konteks real-time chat. Jika Anda ingin membangun aplikasi serupa,
@@ -591,7 +608,7 @@ function CTASection() {
  */
 export default function ChatAppProjectPage() {
   return (
-    <main className="w-full overflow-x-hidden scroll-smooth bg-white">
+    <main className="w-full overflow-x-clip bg-white">
       <BackToProjects />
       <HeroSection />
       <ScreensSection />

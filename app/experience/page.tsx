@@ -1,45 +1,11 @@
 'use client';
 
 import { motion } from 'framer-motion';
-import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
 import { ScrollReveal, StaggerContainer, StaggerItem } from '../components/ScrollReveal';
+import { TypewriterHeading } from '../components/ui/TypewriterHeading';
 import { useLanguage } from '../contexts/LanguageContext';
-
-/**
- * Navigation Component
- */
-function Navigation() {
-  const { t } = useLanguage();
-  return (
-    <nav className="fixed top-0 left-0 right-0 z-50 bg-white/95 backdrop-blur-md border-b border-gray-200 shadow-sm">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex items-center justify-between">
-        <Link href="/" className="text-2xl font-bold">
-          <span className="text-gray-900">wira</span>
-          <span className="text-emerald-600">shauma</span>
-        </Link>
-
-        <div className="hidden md:flex items-center gap-8">
-          <Link href="/" className="text-gray-700 hover:text-emerald-600 font-medium transition">
-            {t.nav.home}
-          </Link>
-          <Link
-            href="/experience"
-            className="text-emerald-600 font-bold transition hover:text-emerald-700"
-          >
-            {t.nav.about}
-          </Link>
-          <Link
-            href="/projects"
-            className="text-gray-700 hover:text-emerald-600 font-medium transition"
-          >
-            {t.nav.projects}
-          </Link>
-        </div>
-      </div>
-    </nav>
-  );
-}
+import { getSkillIcon } from '../lib/skillIcons';
 
 /**
  * Experience Section
@@ -47,7 +13,8 @@ function Navigation() {
 function ExperienceSection() {
   const { t } = useLanguage();
   
-  const experiences = t.experience.experiencesList.map((exp: any) => ({
+  const experiences = t.experience.experiencesList.map(
+    (exp: (typeof t.experience.experiencesList)[number] & { color?: string }) => ({
     ...exp,
     technologies: exp.technologies || (exp.id === 1
       ? ['React', 'Next.js', 'Tailwind CSS', 'Node.js', 'PostgreSQL', 'TypeScript']
@@ -86,11 +53,15 @@ function ExperienceSection() {
   };
 
   return (
-    <section className="w-full py-20 px-4 sm:px-6 lg:px-8 bg-white pt-32">
+    <section className="w-full py-12 sm:py-16 px-4 sm:px-6 lg:px-8 bg-white">
       <div className="max-w-4xl mx-auto">
         <ScrollReveal>
-          <h1 className="text-5xl font-bold text-gray-900 mb-6 text-center">{t.experience.title}</h1>
-          <p className="text-center text-gray-700 mb-16 max-w-2xl mx-auto text-lg">
+          <TypewriterHeading
+            as="h1"
+            text={t.experience.title}
+            className="text-3xl sm:text-4xl lg:text-5xl font-bold text-gray-900 mb-4 sm:mb-6 text-center"
+          />
+          <p className="text-center text-gray-700 mb-12 sm:mb-16 max-w-2xl mx-auto text-base sm:text-lg">
             {t.experience.subtitle}
           </p>
         </ScrollReveal>
@@ -102,14 +73,14 @@ function ExperienceSection() {
               <StaggerItem key={exp.id}>
                 <motion.div
                   whileHover={{ x: 8 }}
-                  className={`mb-8 relative pl-8 pb-12 border-l-4 ${colors.border} last:border-l-transparent last:pb-0`}
+                  className={`mb-8 relative pl-6 sm:pl-8 pb-12 border-l-4 ${colors.border} last:border-l-transparent last:pb-0`}
                 >
                   {/* Timeline dot */}
-                  <div className={`absolute -left-6 top-0 w-5 h-5 ${colors.dot} rounded-full border-4 border-white shadow-lg`} />
+                  <div className={`absolute -left-[12px] top-0 w-5 h-5 ${colors.dot} rounded-full border-4 border-white shadow-lg`} />
 
                   <motion.div
                     whileHover={{ y: -4 }}
-                    className={`bg-gray-50 rounded-2xl p-8 border border-gray-200 ${colors.hoverBorder} hover:shadow-xl transition-all`}
+                    className={`bg-gray-50 rounded-2xl p-5 sm:p-8 border border-gray-200 ${colors.hoverBorder} hover:shadow-xl transition-[border-color,box-shadow] duration-200`}
                   >
                     {/* Header */}
                     <div className="mb-6">
@@ -185,7 +156,11 @@ function EducationSection() {
     <section className="w-full py-20 px-4 sm:px-6 lg:px-8 bg-gray-50">
       <div className="max-w-4xl mx-auto">
         <ScrollReveal>
-          <h2 className="text-4xl font-bold text-gray-900 mb-16 text-center">{t.experience.educationTitle}</h2>
+          <TypewriterHeading
+            as="h2"
+            text={t.experience.educationTitle}
+            className="text-3xl sm:text-4xl font-bold text-gray-900 mb-12 sm:mb-16 text-center"
+          />
         </ScrollReveal>
 
         <div className="grid gap-6">
@@ -193,7 +168,7 @@ function EducationSection() {
             <ScrollReveal key={index} delay={index * 0.1}>
               <motion.div
                 whileHover={{ y: -8 }}
-                className="p-8 bg-white rounded-2xl shadow-lg hover:shadow-xl transition-all border border-gray-200"
+                className="p-8 bg-white rounded-2xl shadow-lg hover:shadow-xl transition-shadow duration-200 border border-gray-200"
               >
                 <div className="mb-4">
                   <h3 className="text-2xl font-bold text-gray-900">{edu.degree}</h3>
@@ -228,7 +203,11 @@ function SkillsSummarySection() {
     <section className="w-full py-20 px-4 sm:px-6 lg:px-8 bg-white">
       <div className="max-w-4xl mx-auto">
         <ScrollReveal>
-          <h2 className="text-4xl font-bold text-gray-900 mb-16 text-center">{t.experience.skillsTitle}</h2>
+          <TypewriterHeading
+            as="h2"
+            text={t.experience.skillsTitle}
+            className="text-3xl sm:text-4xl font-bold text-gray-900 mb-12 sm:mb-16 text-center"
+          />
         </ScrollReveal>
 
         <div className="grid md:grid-cols-2 gap-8">
@@ -236,21 +215,36 @@ function SkillsSummarySection() {
             <ScrollReveal key={index} delay={index * 0.1}>
               <motion.div
                 whileHover={{ y: -8 }}
-                className="p-6 bg-gray-50 rounded-2xl border border-gray-200 hover:shadow-lg transition-all"
+                className="p-6 bg-white rounded-2xl border border-gray-200 shadow-xs hover:shadow-lg transition-shadow duration-200"
               >
                 <h3 className="text-xl font-bold text-gray-900 mb-4 flex items-center gap-2">
-                  <span className="w-1 h-1 bg-emerald-600 rounded-full" />
+                  <span className="w-1.5 h-1.5 bg-emerald-600 rounded-full" />
                   {cat.category}
                 </h3>
-                <div className="flex flex-wrap gap-2">
-                  {cat.skills.map((skill) => (
-                    <span
-                      key={skill}
-                      className="px-3 py-1 text-sm bg-white border border-gray-300 text-gray-700 rounded-full hover:border-emerald-600 hover:text-emerald-600 transition"
-                    >
-                      {skill}
-                    </span>
-                  ))}
+                <div className="flex flex-wrap gap-2.5">
+                  {cat.skills.map((skill) => {
+                    const iconSrc = getSkillIcon(skill);
+                    return (
+                      <span
+                        key={skill}
+                        className="inline-flex items-center gap-2 px-3.5 py-2 text-sm font-medium bg-white border border-gray-200 text-gray-800 rounded-xl shadow-xs hover:border-emerald-300 hover:shadow-md transition-[box-shadow,border-color] duration-200"
+                      >
+                        {iconSrc && (
+                          /* eslint-disable-next-line @next/next/no-img-element */
+                          <img
+                            src={iconSrc}
+                            alt={skill}
+                            width={18}
+                            height={18}
+                            className="w-4.5 h-4.5 object-contain shrink-0"
+                            loading="lazy"
+                            decoding="async"
+                          />
+                        )}
+                        <span>{skill}</span>
+                      </span>
+                    );
+                  })}
                 </div>
               </motion.div>
             </ScrollReveal>
@@ -270,7 +264,11 @@ function CTASection() {
     <section className="w-full py-16 px-4 sm:px-6 lg:px-8 bg-gray-900">
       <div className="max-w-4xl mx-auto text-center">
         <ScrollReveal>
-          <h2 className="text-3xl font-bold text-white mb-6">{t.experience.ctaTitle}</h2>
+          <TypewriterHeading
+            as="h2"
+            text={t.experience.ctaTitle}
+            className="text-2xl sm:text-3xl font-bold text-white mb-6"
+          />
           <p className="text-gray-300 mb-8">
             {t.experience.ctaSubtitle}
           </p>
@@ -293,8 +291,7 @@ function CTASection() {
  */
 export default function ExperiencePage() {
   return (
-    <main className="w-full overflow-x-hidden scroll-smooth bg-white">
-      <Navigation />
+    <main className="w-full overflow-x-clip bg-white">
       <ExperienceSection />
       <EducationSection />
       <SkillsSummarySection />

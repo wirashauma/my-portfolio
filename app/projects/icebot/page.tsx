@@ -14,6 +14,7 @@ import {
   ArrowLeft,
 } from 'lucide-react';
 import { ScrollReveal, StaggerItem } from '../../components/ScrollReveal';
+import { TypewriterHeading } from '../../components/ui/TypewriterHeading';
 import Image from 'next/image';
 import Link from 'next/link';
 
@@ -45,9 +46,11 @@ function HeroSection() {
             <span className="inline-block px-4 py-2 bg-emerald-100 text-emerald-700 rounded-full text-sm font-semibold mb-4">
               Web App Case Study
             </span>
-            <h1 className="text-5xl md:text-6xl font-bold text-gray-900 mb-4">
-              IceBot Platform
-            </h1>
+            <TypewriterHeading
+              as="h1"
+              text="IceBot Platform"
+              className="text-3xl sm:text-5xl md:text-6xl font-bold text-gray-900 mb-4"
+            />
             <p className="text-2xl text-gray-700 mb-6">
               Project-Based Learning Platform for Campus
             </p>
@@ -126,7 +129,11 @@ function TechStackSection() {
     <section className="w-full py-20 px-4 sm:px-6 lg:px-8 bg-white">
       <div className="max-w-6xl mx-auto">
         <ScrollReveal>
-          <h2 className="text-4xl font-bold text-gray-900 mb-4 text-center">Tech Stack</h2>
+          <TypewriterHeading
+            as="h2"
+            text="Tech Stack"
+            className="text-2xl sm:text-4xl font-bold text-gray-900 mb-4 text-center"
+          />
           <p className="text-center text-gray-600 mb-12 max-w-2xl mx-auto">
             Kombinasi stack modern untuk mendukung alur belajar berbasis project
             yang kompleks namun tetap nyaman dipakai sehari-hari.
@@ -140,7 +147,7 @@ function TechStackSection() {
               <StaggerItem key={index}>
                 <motion.div
                   whileHover={{ y: -4 }}
-                  className="bg-linear-to-br from-emerald-50 to-white rounded-xl p-6 border border-emerald-200 shadow-md hover:shadow-lg transition-all"
+                  className="bg-linear-to-br from-emerald-50 to-white rounded-xl p-6 border border-emerald-200 shadow-md hover:shadow-lg transition-shadow duration-200"
                 >
                   <div className="flex items-center gap-3 mb-4">
                     <Icon className="w-6 h-6 text-emerald-600" />
@@ -235,9 +242,11 @@ function RoutingSection() {
     <section className="w-full py-20 px-4 sm:px-6 lg:px-8 bg-gray-50">
       <div className="max-w-6xl mx-auto">
         <ScrollReveal>
-          <h2 className="text-4xl font-bold text-gray-900 mb-4 text-center">
-            Struktur Halaman & Routing
-          </h2>
+          <TypewriterHeading
+            as="h2"
+            text="Struktur Halaman & Routing"
+            className="text-2xl sm:text-4xl font-bold text-gray-900 mb-4 text-center"
+          />
           <p className="text-center text-gray-600 mb-12 max-w-3xl mx-auto">
             Seluruh route diatur dengan App Router Next.js sehingga mudah
             memisahkan pengalaman mahasiswa, dosen, dan pengunjung umum tanpa
@@ -252,7 +261,7 @@ function RoutingSection() {
               <ScrollReveal key={index}>
                 <motion.div
                   whileHover={{ y: -4 }}
-                  className="bg-white rounded-xl overflow-hidden shadow-md hover:shadow-lg transition-all border border-gray-200"
+                  className="bg-white rounded-xl overflow-hidden shadow-md hover:shadow-lg transition-shadow duration-200 border border-gray-200"
                 >
                   <div className="bg-linear-to-r from-emerald-500 to-emerald-600 px-6 py-6 text-white">
                     <div className="flex items-center gap-3">
@@ -323,9 +332,11 @@ function DevelopModuleSection() {
     <section className="w-full py-20 px-4 sm:px-6 lg:px-8 bg-white">
       <div className="max-w-6xl mx-auto">
         <ScrollReveal>
-          <h2 className="text-4xl font-bold text-gray-900 mb-4 text-center">
-            Modul Develop & Database Lab
-          </h2>
+          <TypewriterHeading
+            as="h2"
+            text="Modul Develop & Database Lab"
+            className="text-2xl sm:text-4xl font-bold text-gray-900 mb-4 text-center"
+          />
           <p className="text-center text-gray-600 mb-12 max-w-3xl mx-auto">
             Inti dari platform ini adalah modul develop yang
             menggabungkan SQL lab, builder aplikasi CRUD, dan refleksi
@@ -338,7 +349,7 @@ function DevelopModuleSection() {
             <StaggerItem key={index}>
               <motion.div
                 whileHover={{ y: -4 }}
-                className="bg-white rounded-xl p-6 border border-gray-200 shadow-md hover:shadow-lg transition-all"
+                className="bg-white rounded-xl p-6 border border-gray-200 shadow-md hover:shadow-lg transition-shadow duration-200"
               >
                 <h3 className="text-lg font-bold text-gray-900 mb-3">{item.title}</h3>
                 <p className="text-sm text-gray-700 mb-4 leading-relaxed">
@@ -367,28 +378,28 @@ function DevelopModuleSection() {
 function VisualOverviewSection() {
   const screenshots = [
     {
-      src: '/projects/icebot/canvas_erd.png',
+      src: '/projects/icebot/canvas_erd.webp',
       alt: 'Tampilan canvas ERD di IceBot yang digunakan mahasiswa untuk mendesain struktur database.',
       title: 'Canvas ERD Mahasiswa',
       description:
         'Canvas ERD interaktif tempat mahasiswa menyusun entitas, relasi, dan atribut sebelum masuk ke tahap implementasi SQL. Data ERD ini dipakai sebagai dasar validasi skema di backend.',
     },
     {
-      src: '/projects/icebot/canvas_sql.png',
+      src: '/projects/icebot/canvas_sql.webp',
       alt: 'Editor SQL di IceBot dengan panel hasil eksekusi query.',
       title: 'SQL Lab & Eksekusi Query',
       description:
         'SQL lab berbasis browser dengan editor mirip IDE: mahasiswa menulis query, menjalankannya terhadap database sandbox, dan menyimpan history untuk kebutuhan penilaian dan review dosen.',
     },
     {
-      src: '/projects/icebot/lecturer_analytics.png',
+      src: '/projects/icebot/lecturer_analytics.webp',
       alt: 'Halaman analytics dosen yang memperlihatkan progres kelas dan penggunaan AI.',
       title: 'Dashboard Analytics Dosen',
       description:
         'Dashboard dosen yang menampilkan ringkasan progres kelas, tingkat penyelesaian modul, dan metrik penggunaan AI sehingga dosen bisa memantau kualitas proses belajar secara cepat.',
     },
     {
-      src: '/projects/icebot/lecturer_review.png',
+      src: '/projects/icebot/lecturer_review.webp',
       alt: 'Halaman review tugas dosen dengan daftar submission mahasiswa.',
       title: 'Halaman Review Submission',
       description:
@@ -400,9 +411,11 @@ function VisualOverviewSection() {
     <section className="w-full py-20 px-4 sm:px-6 lg:px-8 bg-gray-50">
       <div className="max-w-6xl mx-auto">
         <ScrollReveal>
-          <h2 className="text-4xl font-bold text-gray-900 mb-4 text-center">
-            Tampilan Layar Utama IceBot
-          </h2>
+          <TypewriterHeading
+            as="h2"
+            text="Tampilan Layar Utama IceBot"
+            className="text-2xl sm:text-4xl font-bold text-gray-900 mb-4 text-center"
+          />
           <p className="text-center text-gray-600 mb-12 max-w-3xl mx-auto">
             Beberapa screenshot kunci yang menggambarkan bagaimana mahasiswa dan dosen
             berinteraksi dengan platform: mulai dari mendesain ERD, menjalankan SQL,
@@ -415,7 +428,7 @@ function VisualOverviewSection() {
             <ScrollReveal key={shot.src}>
               <motion.article
                 whileHover={{ y: -4 }}
-                className="bg-white rounded-xl overflow-hidden shadow-md hover:shadow-lg transition-all border border-gray-200 flex flex-col h-full"
+                className="bg-white rounded-xl overflow-hidden shadow-md hover:shadow-lg transition-shadow duration-200 border border-gray-200 flex flex-col h-full"
               >
                 <div className="relative w-full aspect-video bg-gray-100">
                   <Image
@@ -485,9 +498,11 @@ function ChallengesSection() {
     <section className="w-full py-20 px-4 sm:px-6 lg:px-8 bg-gray-50">
       <div className="max-w-6xl mx-auto">
         <ScrollReveal>
-          <h2 className="text-4xl font-bold text-gray-900 mb-4 text-center">
-            Permasalahan & Solusi
-          </h2>
+          <TypewriterHeading
+            as="h2"
+            text="Permasalahan & Solusi"
+            className="text-2xl sm:text-4xl font-bold text-gray-900 mb-4 text-center"
+          />
           <p className="text-center text-gray-600 mb-12 max-w-3xl mx-auto">
             Beberapa tantangan teknis utama yang saya hadapi sebagai backend
             engineer, serta pendekatan solusi yang saya implementasikan.
@@ -501,7 +516,7 @@ function ChallengesSection() {
               <StaggerItem key={index}>
                 <motion.div
                   whileHover={{ x: 4 }}
-                  className="bg-white rounded-xl p-6 border border-gray-200 shadow-md hover:shadow-lg transition-all"
+                  className="bg-white rounded-xl p-6 border border-gray-200 shadow-md hover:shadow-lg transition-shadow duration-200"
                 >
                   <div className="flex gap-4">
                     <Icon className="w-8 h-8 text-emerald-600 shrink-0" />
@@ -537,9 +552,11 @@ function CTASection() {
     <section className="w-full py-20 px-4 sm:px-6 lg:px-8 bg-linear-to-r from-emerald-600 to-emerald-700">
       <div className="max-w-4xl mx-auto text-center">
         <ScrollReveal>
-          <h2 className="text-4xl font-bold text-white mb-4">
-            Tertarik dengan IceBot?
-          </h2>
+          <TypewriterHeading
+            as="h2"
+            text="Tertarik dengan IceBot?"
+            className="text-2xl sm:text-4xl font-bold text-white mb-4"
+          />
           <p className="text-xl text-emerald-100 mb-8">
             Saya fokus di sisi backend: desain arsitektur API, keamanan, dan
             integrasi AI. Jika Anda ingin membangun platform serupa, mari
@@ -573,7 +590,7 @@ function CTASection() {
  */
 export default function IceBotProjectPage() {
   return (
-    <main className="w-full overflow-x-hidden scroll-smooth bg-white">
+    <main className="w-full overflow-x-clip bg-white">
       <BackToProjects />
       <HeroSection />
       <TechStackSection />

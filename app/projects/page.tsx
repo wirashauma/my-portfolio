@@ -1,10 +1,10 @@
 'use client';
 
-import { motion } from 'framer-motion';
 import { ExternalLink, Image as ImageIcon, Github, ArrowRight, Search, Filter } from 'lucide-react';
 import { useState, useMemo } from 'react';
 import Link from 'next/link';
-import { ScrollReveal, StaggerContainer, StaggerItem } from '../components/ScrollReveal';
+import { ScrollReveal } from '../components/ScrollReveal';
+import { TypewriterHeading } from '../components/ui/TypewriterHeading';
 import { useLanguage } from '../contexts/LanguageContext';
 
 /**
@@ -66,7 +66,7 @@ const staticProjectsInfo = [
   {
     id: 1,
     technologies: ['Flutter', 'Node.js', 'Supabase', 'PostgreSQL'],
-    image: '/projects/barasiah.png',
+    image: '/projects/barasiah-screenshot.webp',
     startDate: '2025-12-13',
     endDate: '2026-01-25',
     link: '/projects/barasiah',
@@ -74,21 +74,21 @@ const staticProjectsInfo = [
   {
     id: 2,
     technologies: ['Flutter', 'Kotlin', 'Node.js', 'PostgreSQL'],
-    image: '/projects/sumatrans.png',
+    image: '/projects/sumatrans.webp',
     startDate: '2025-12-18',
     endDate: '2025-12-19',
   },
   {
     id: 3,
     technologies: ['Next.js', 'TypeScript', 'PostgreSQL', 'Tailwind CSS'],
-    image: '/projects/bukuinduk.png',
+    image: '/projects/bukuinduk.webp',
     startDate: '2026-01-02',
     endDate: '2026-01-27',
   },
   {
     id: 4,
     technologies: ['Next.js', 'TypeScript', 'Tailwind CSS', 'Framer Motion'],
-    image: '/projects/portfolio.png',
+    image: '/projects/portfolio.webp',
     endDate: '2024-12-01',
     link: 'https://wirashauma.dev',
     github: 'https://github.com/wirashauma/my-portfolio',
@@ -96,7 +96,7 @@ const staticProjectsInfo = [
   {
     id: 5,
     technologies: ['Next.js', 'Tailwind CSS', 'Node.js', 'Prisma', 'PostgreSQL', 'Socket.IO'],
-    image: '/projects/icebot/cover.png',
+    image: '/projects/icebot/cover.webp',
     startDate: '2026-01-20',
     endDate: '2026-03-15',
     link: '/projects/icebot',
@@ -111,7 +111,7 @@ const staticProjectsInfo = [
       'Groq API',
       'Cloudinary',
     ],
-    image: '/projects/petawaktu.png',
+    image: '/projects/petawaktu.webp',
     startDate: '2025-11-24',
     endDate: '2025-12-23',
     link: '/projects/petawaktu',
@@ -126,7 +126,7 @@ const staticProjectsInfo = [
       'Cloudinary',
       'image_picker',
     ],
-    image: '/projects/chatapp.png',
+    image: '/projects/chatapp.webp',
     startDate: '2025-11-11',
     endDate: '2025-12-14',
     link: '/projects/chatapp',
@@ -141,7 +141,7 @@ const staticProjectsInfo = [
       'Firebase Storage',
       'intl',
     ],
-    image: '/projects/titipin.png',
+    image: '/projects/titipin.webp',
     startDate: '2025-10-01',
     endDate: '2025-12-12',
     link: '/projects/titipin',
@@ -190,10 +190,7 @@ function ProjectCard({ project }: { project: Project }) {
   };
 
   return (
-    <motion.div
-      whileHover={{ y: -4 }}
-      className="bg-(--card-bg) rounded-xl overflow-hidden shadow-sm hover:shadow-lg transition-all border border-(--card-border) h-full flex flex-col"
-    >
+    <div className="group bg-(--card-bg) rounded-xl overflow-hidden shadow-sm hover:shadow-lg hover:-translate-y-1 transition-[transform,box-shadow] duration-200 border border-(--card-border) h-full flex flex-col">
       {/* Image */}
       <div className="relative aspect-video bg-linear-to-br from-emerald-100 to-cyan-100 overflow-hidden">
         <SafeProjectImage
@@ -211,11 +208,7 @@ function ProjectCard({ project }: { project: Project }) {
           </span>
         </div>
         {/* Hover Overlay */}
-        <motion.div
-          initial={{ opacity: 0 }}
-          whileHover={{ opacity: 1 }}
-          className="absolute inset-0 bg-black/50 flex items-center justify-center gap-4"
-        >
+        <div className="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity duration-200 flex items-center justify-center gap-4">
           {project.link && (
             <Link
               href={project.link}
@@ -225,7 +218,7 @@ function ProjectCard({ project }: { project: Project }) {
               {t.projects.view} <ArrowRight className="w-4 h-4" />
             </Link>
           )}
-        </motion.div>
+        </div>
       </div>
 
       {/* Content */}
@@ -277,7 +270,7 @@ function ProjectCard({ project }: { project: Project }) {
           )}
         </div>
       </div>
-    </motion.div>
+    </div>
   );
 }
 
@@ -359,7 +352,11 @@ export default function ProjectsPage() {
         {/* Header */}
         <ScrollReveal>
           <div className="mb-8">
-            <h1 className="text-4xl font-bold text-(--text-primary) mb-2">{t.projects.title}</h1>
+            <TypewriterHeading
+              as="h1"
+              text={t.projects.title}
+              className="text-3xl sm:text-4xl font-bold text-(--text-primary) mb-2"
+            />
             <p className="text-(--text-secondary)">{t.projects.subtitle}</p>
           </div>
         </ScrollReveal>
@@ -393,7 +390,7 @@ export default function ProjectsPage() {
               <select
                 value={platformFilter}
                 onChange={(e) => setPlatformFilter(e.target.value as Platform | 'all')}
-                className="px-3 py-2 rounded-lg border border-(--card-border) bg-(--card-bg) text-(--text-primary) text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                className="flex-1 min-w-[140px] sm:flex-initial px-3 py-2 rounded-lg border border-(--card-border) bg-(--card-bg) text-(--text-primary) text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500"
               >
                 <option value="all">{t.projects.filterPlatform}</option>
                 <option value="Mobile">{t.projects.mobile}</option>
@@ -404,7 +401,7 @@ export default function ProjectsPage() {
               <select
                 value={originFilter}
                 onChange={(e) => setOriginFilter(e.target.value as Origin | 'all')}
-                className="px-3 py-2 rounded-lg border border-(--card-border) bg-(--card-bg) text-(--text-primary) text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                className="flex-1 min-w-[140px] sm:flex-initial px-3 py-2 rounded-lg border border-(--card-border) bg-(--card-bg) text-(--text-primary) text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500"
               >
                 <option value="all">{t.projects.filterOrigin}</option>
                 <option value="Client">{t.projects.client}</option>
@@ -415,7 +412,7 @@ export default function ProjectsPage() {
               <select
                 value={roleFilter}
                 onChange={(e) => setRoleFilter(e.target.value as Role | 'all')}
-                className="px-3 py-2 rounded-lg border border-(--card-border) bg-(--card-bg) text-(--text-primary) text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                className="flex-1 min-w-[140px] sm:flex-initial px-3 py-2 rounded-lg border border-(--card-border) bg-(--card-bg) text-(--text-primary) text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500"
               >
                 <option value="all">{t.projects.filterRole}</option>
                 <option value="Frontend">{t.projects.frontend}</option>
@@ -461,19 +458,17 @@ export default function ProjectsPage() {
         {/* All Projects */}
         {filteredProjects.length > 0 && (
           <>
-            <ScrollReveal delay={0.2}>
-              <h2 className="text-lg font-semibold text-(--text-primary) mb-6">{t.projects.allProjects}</h2>
-            </ScrollReveal>
+            <TypewriterHeading
+              as="h2"
+              text={t.projects.allProjects}
+              className="text-lg font-semibold text-(--text-primary) mb-6"
+            />
 
-            <StaggerContainer staggerDelay={0.08}>
-              <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-                {filteredProjects.map((project) => (
-                  <StaggerItem key={project.id}>
-                    <ProjectCard project={project} />
-                  </StaggerItem>
-                ))}
-              </div>
-            </StaggerContainer>
+            <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+              {filteredProjects.map((project) => (
+                <ProjectCard key={project.id} project={project} />
+              ))}
+            </div>
           </>
         )}
       </div>

@@ -31,11 +31,50 @@ export interface ContributionCollection {
   contributionCalendar: ContributionCalendar;
 }
 
+export interface GitHubRepository {
+  name: string;
+  description: string | null;
+  url: string;
+  stargazerCount: number;
+  forkCount: number;
+  primaryLanguage: {
+    name: string;
+    color: string;
+  } | null;
+  updatedAt: string;
+}
+
+export interface GitHubLanguageStat {
+  name: string;
+  color: string;
+  count: number;
+  percent: number;
+}
+
+export interface GitHubActivityStats {
+  thisWeek: number;
+  bestDay: number;
+  bestDayDate: string | null;
+  averagePerDay: number;
+  currentStreak: number;
+  longestStreak: number;
+  totalCommits: number;
+  totalPRs: number;
+  totalIssues: number;
+}
+
 export interface GitHubContributionData {
   user: GitHubUser;
   totalContributions: number;
   followers: number;
   following: number;
+  publicRepos?: number;
+  totalStars?: number;
+  totalForks?: number;
+  repositoriesContributedTo?: number;
+  stats?: GitHubActivityStats;
+  topLanguages?: GitHubLanguageStat[];
+  topRepositories?: GitHubRepository[];
   contributionCollection: ContributionCollection;
 }
 
